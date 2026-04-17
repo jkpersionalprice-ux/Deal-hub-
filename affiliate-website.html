@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DealZone – Best Deals, Best Price</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131c;
+    --card: #1a1a28;
+    --gold: #f0b429;
+    --gold2: #ffd97d;
+    --text: #f0ede8;
+    --muted: #8a8898;
+    --accent: #ff6b47;
+    --green: #22c55e;
+    --border: rgba(240,180,41,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.9);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #0a0a0f;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(240,180,41,0.3);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(240,180,41,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 80% at 20% 80%, rgba(255,107,71,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(240,180,41,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(240,180,41,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 620px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(240,180,41,0.1);
+    border: 1px solid rgba(240,180,41,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge::before {
+    content: '●';
+    font-size: 0.5rem;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #0a0a0f;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold2);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(240,180,41,0.35);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    padding: 0.9rem 2rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.8rem;
+    text-align: center;
+    min-width: 160px;
+  }
+
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-card .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 0.7rem 0;
+    overflow: hidden;
+  }
+
+  .marquee {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee span {
+    color: #0a0a0f;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .marquee span::before { content: '★  '; }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  /* CATEGORIES */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .cat-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    background: rgba(240,180,41,0.06);
+  }
+
+  .cat-icon {
+    font-size: 2rem;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+
+  .cat-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .cat-count {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* PRODUCTS */
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+  }
+
+  .view-all {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+
+  .view-all:hover { gap: 0.6rem; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(240,180,41,0.35);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+
+  .product-img {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, rgba(240,180,41,0.06), rgba(255,107,71,0.06));
+    position: relative;
+  }
+
+  .discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  .hot-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--gold);
+    color: #0a0a0f;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .product-body { padding: 1.4rem; }
+
+  .product-cat {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .product-name {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.8rem;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.8rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .stars span {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .old-price {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 0.4rem;
+  }
+
+  .buy-btn {
+    background: var(--gold);
+    color: #0a0a0f;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .buy-btn:hover {
+    background: var(--gold2);
+    transform: scale(1.05);
+  }
+
+  /* WHY US */
+  .why-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .why-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: var(--border);
+    background: var(--card);
+  }
+
+  .why-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .why-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: linear-gradient(135deg, rgba(240,180,41,0.08), rgba(255,107,71,0.05));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    margin: 0 4rem;
+  }
+
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  .email-form {
+    display: flex;
+    gap: 0.8rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .email-form input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.9rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .email-form input:focus { border-color: var(--gold); }
+  .email-form input::placeholder { color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .footer-brand .logo { margin-bottom: 1rem; display: block; }
+
+  .footer-desc {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .footer-col a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  /* ANIMATION DELAYS */
+  .product-card:nth-child(2) { animation-delay: 0.1s; }
+  .product-card:nth-child(3) { animation-delay: 0.2s; }
+  .product-card:nth-child(4) { animation-delay: 0.3s; }
+
+  @media(max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.5rem; min-height: auto; padding-top: 5rem; }
+    .hero-stats { display: none; }
+    section { padding: 3rem 1.5rem; }
+    .newsletter { margin: 0 1.5rem; padding: 2.5rem 1.5rem; }
+    .email-form { flex-direction: column; }
+    footer { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Deal<span>Zone</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Deals</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <button class="nav-cta">🔥 Top Deals</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 India's #1 Deal Platform</div>
+    <h1>Best Products,<br><em>Best Price</em><br>Guaranteed</h1>
+    <p class="hero-sub">Hamari website par India ke top affiliate products milte hain — Amazon, Flipkart aur aur bhi. Har deal hand-picked!</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Products Dekhein →</a>
+      <a href="#categories" class="btn-ghost">Categories</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="num">500+</div>
+      <div class="label">Products</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">50K+</div>
+      <div class="label">Happy Buyers</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">90%</div>
+      <div class="label">Savings Rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Electronics</span>
+    <span>Fashion</span>
+    <span>Health & Beauty</span>
+    <span>Home Decor</span>
+    <span>Books</span>
+    <span>Fitness</span>
+    <span>Gadgets</span>
+    <span>Kitchen</span>
+    <span>Electronics</span>
+    <span>Fashion</span>
+    <span>Health & Beauty</span>
+    <span>Home Decor</span>
+    <span>Books</span>
+    <span>Fitness</span>
+    <span>Gadgets</span>
+    <span>Kitchen</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-label">Explore</div>
+  <div class="section-title">Top Categories</div>
+  <p class="section-sub">Apni pasand ki category choose karein aur best deals paaein</p>
+  <div class="categories-grid">
+    <a href="#" class="cat-card">
+      <span class="cat-icon">📱</span>
+      <div class="cat-name">Electronics</div>
+      <div class="cat-count">120+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">👗</span>
+      <div class="cat-name">Fashion</div>
+      <div class="cat-count">85+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">💄</span>
+      <div class="cat-name">Beauty</div>
+      <div class="cat-count">60+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🏠</span>
+      <div class="cat-name">Home Decor</div>
+      <div class="cat-count">95+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">💪</span>
+      <div class="cat-name">Fitness</div>
+      <div class="cat-count">45+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">📚</span>
+      <div class="cat-name">Books</div>
+      <div class="cat-count">200+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🍳</span>
+      <div class="cat-name">Kitchen</div>
+      <div class="cat-count">70+ Products</div>
+    </a>
+    <a href="#" class="cat-card">
+      <span class="cat-icon">🧸</span>
+      <div class="cat-name">Toys</div>
+      <div class="cat-count">50+ Products</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Trending Now</div>
+      <div class="section-title">Hot Deals Today 🔥</div>
+    </div>
+    <a href="#" class="view-all">Sab Dekhein →</a>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <div class="product-img">
+        📱
+        <span class="discount-badge">-40% OFF</span>
+        <span class="hot-badge">Hot</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Electronics</div>
+        <div class="product-name">Wireless Bluetooth Earbuds Pro Max</div>
+        <div class="stars">★★★★★ <span>(2.4k reviews)</span></div>
+        <div class="price-row">
+          <div><span class="price">₹1,299</span><span class="old-price">₹2,199</span></div>
+          <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        ⌚
+        <span class="discount-badge">-35% OFF</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Gadgets</div>
+        <div class="product-name">Smart Fitness Watch with Health Monitor</div>
+        <div class="stars">★★★★☆ <span>(1.8k reviews)</span></div>
+        <div class="price-row">
+          <div><span class="price">₹1,999</span><span class="old-price">₹3,099</span></div>
+          <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        💊
+        <span class="discount-badge">-25% OFF</span>
+        <span class="hot-badge">New</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Health</div>
+        <div class="product-name">Organic Vitamin C Supplement (60 Capsules)</div>
+        <div class="stars">★★★★★ <span>(3.1k reviews)</span></div>
+        <div class="price-row">
+          <div><span class="price">₹549</span><span class="old-price">₹749</span></div>
+          <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🎮
+        <span class="discount-badge">-50% OFF</span>
+        <span class="hot-badge">Hot</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Gaming</div>
+        <div class="product-name">RGB Gaming Mouse 12000 DPI Programmable</div>
+        <div class="stars">★★★★☆ <span>(995 reviews)</span></div>
+        <div class="price-row">
+          <div><span class="price">₹899</span><span class="old-price">₹1,799</span></div>
+          <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🧴
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Beauty</div>
+        <div class="product-name">Anti-Ageing Vitamin E Face Serum 30ml</div>
+        <div class="stars">★★★★★ <span>(4.2k reviews)</span></div>
+        <div class="price-row">
+          <div><span class="price">₹399</span><span class="old-price">₹699</span></div>
+          <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🎧
+        <span class="discount-badge">-45% OFF</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">Electronics</div>
+        <div class="product-name">Noise Cancelling Over-Ear Headphones</div>
+        <div class="stars">★★★★☆ <span>(2.7k reviews)</span></div>
+        <div class="price-row">
+          <div><span class="price">₹2,499</span><span class="old-price">₹4,599</span></div>
+          <a href="#" class="buy-btn">Buy Now</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div style="text-align:center; max-width: 500px; margin: 0 auto 0.5rem;">
+    <div class="section-label">Kyun Choose Karein</div>
+    <div class="section-title">Hum Kya Dete Hain</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🔍</div>
+      <div class="why-title">Hand-Picked Deals</div>
+      <div class="why-desc">Har product personally verify kiya jaata hai taaki aapko sirf best quality mile.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <div class="why-title">Secure & Trusted</div>
+      <div class="why-desc">Amazon aur Flipkart jaise trusted platforms ke direct links. Aapka paisa bilkul safe hai.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <div class="why-title">Daily Updated</div>
+      <div class="why-desc">Rozana naye deals add hote hain. Subscribe karein aur koi bhi deal miss mat karein.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Maximum Savings</div>
+      <div class="why-desc">Hum sirf wahi products recommend karte hain jahan asli discount ho – fake deals nahi!</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="section-label">Subscribe Karein</div>
+  <h2>Deal Miss Mat Karein!</h2>
+  <p>Rozana best deals seedha apne inbox mein paaein. Free hai!</p>
+  <div class="email-form">
+    <input type="email" placeholder="aapka@email.com">
+    <button class="btn-primary">Subscribe 🎯</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">Deal<span>Zone</span></div>
+    <p class="footer-desc">India ka sabse trusted affiliate deals platform. Best products, best prices, aur genuine reviews.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Top Deals</a></li>
+      <li><a href="#">New Arrivals</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Categories</h4>
+    <ul>
+      <li><a href="#">Electronics</a></li>
+      <li><a href="#">Fashion</a></li>
+      <li><a href="#">Health</a></li>
+      <li><a href="#">Kitchen</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Help</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Privacy Policy</a></a></li>
+      <li><a href="#">Disclaimer</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 DealZone. All rights reserved.</span>
+  <span>⚠️ Affiliate Disclosure: Kuch links affiliate links hain. Purchase karne par commission milti hai.</span>
+</div>
+
+</body>
+</html>
